@@ -1,4 +1,4 @@
-name: Sync Tape Deck Activity
+name: Sync Alpine Altimeter
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  sync-tape:
+  sync-altimeter:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repo
@@ -20,19 +20,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate tape deck SVGs
+      - name: Regenerate alpine altimeter SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/generate_tape.py --user maloqab
+        run: python3 scripts/generate_alpine.py --user maloqab --altimeter-only
 
-      - name: Commit updated tape SVGs if changed
+      - name: Commit updated altimeter SVGs if changed
         run: |
-          if git diff --quiet assets/tape-dark.svg assets/tape-light.svg; then
-            echo "No changes to tape deck SVGs."
+          if git diff --quiet assets/altimeter-dark.svg assets/altimeter-light.svg; then
+            echo "No changes to altimeter SVGs."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/tape-dark.svg assets/tape-light.svg
-          git commit -m "chore: sync tape deck activity"
+          git add assets/altimeter-dark.svg assets/altimeter-light.svg
+          git commit -m "chore: sync alpine altimeter"
           git push

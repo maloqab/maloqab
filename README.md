@@ -8,22 +8,22 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/console-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/console-light.svg">
-    <img src="./assets/console-dark.svg" width="100%" alt="Animated field instrument console">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/visor-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/visor-light.svg">
+    <img src="./assets/visor-dark.svg" width="100%" alt="Cobalt mirrored alpine visor reflecting snowy peaks">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/torus-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/torus-light.svg">
-    <img src="./assets/torus-dark.svg" width="49%" alt="3D rotating wireframe torus scope">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/topo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/topo-light.svg">
+    <img src="./assets/topo-dark.svg" width="49%" alt="Alpine glacier topographic contour map">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tape-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tape-light.svg">
-    <img src="./assets/tape-dark.svg" width="49%" alt="Spinning dual reel-to-reel activity tape deck">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/altimeter-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/altimeter-light.svg">
+    <img src="./assets/altimeter-dark.svg" width="49%" alt="Live 52-week alpine altimeter">
   </picture>
 </p>
 
