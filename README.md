@@ -32,7 +32,7 @@
 <p align="center">
   <code><a href="https://github.com/maloqab/nori">nori</a></code> ·
   <code><a href="https://github.com/maloqab/neatstack">neatstack</a></code> ·
-  <code><a href="https://github.com/maloqab/claude-bridge">claude-bridge</a></code> ·
+  <code><a href="https://github.com/maloqab/tether">tether</a></code> ·
   <code><a href="https://github.com/maloqab/superpowers-openclaw">superpowers-openclaw</a></code> ·
   <code><a href="https://github.com/maloqab/spotify-mcp-server">spotify-mcp-server</a></code> ·
   <code><a href="https://github.com/maloqab/clipsnap">clipsnap</a></code>
