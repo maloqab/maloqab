@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/altimeter.py": {
+      "includeFiles": "{scripts/**,assets/altimeter-*.svg}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/altimeter-dark.svg",
+      "destination": "/api/altimeter?theme=dark"
+    },
+    {
+      "source": "/altimeter-light.svg",
+      "destination": "/api/altimeter?theme=light"
+    }
+  ]
+}

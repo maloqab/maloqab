@@ -15,6 +15,7 @@ import base64
 import json
 import math
 import os
+import re
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -52,6 +53,54 @@ def css(*used: str) -> str:
             ".f-mono{font-family:'JM4','IBM Plex Mono',Menlo,monospace;font-weight:400}"
         )
     return "<style>" + "".join(parts) + "</style>"
+
+
+def fetch_profile_contributions(user: str) -> tuple[int, list[int]]:
+    """Fetch exact profile-page contribution total and weekly buckets with zero auth."""
+    req = urllib.request.Request(
+        f"https://github.com/users/{user}/contributions",
+        headers={
+            "User-Agent": "maloqab-alpine-altimeter",
+            "Accept": "text/html",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
+
+    id_to_date = dict(
+        re.findall(
+            r'id="(contribution-day-component-[\d-]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"',
+            html,
+        )
+    )
+    if not id_to_date:
+        pairs = re.findall(
+            r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-[\d-]+)"',
+            html,
+        )
+        id_to_date = {cid: d for d, cid in pairs}
+
+    days: dict[str, int] = {}
+    for cid, txt in re.findall(
+        r'<tool-tip[^>]*for="(contribution-day-component-[\d-]+)"[^>]*>(.*?)</tool-tip>',
+        html,
+        re.S,
+    ):
+        d = id_to_date.get(cid)
+        if not d:
+            continue
+        cm = re.search(r"(\d+)\s+contribution", txt)
+        days[d] = int(cm.group(1)) if cm else 0
+
+    if not days:
+        raise ValueError("Could not parse contribution days from profile HTML")
+
+    ordered_counts = [c for _, c in sorted(days.items())]
+    weekly = [sum(ordered_counts[i : i + 7]) for i in range(0, len(ordered_counts), 7)]
+
+    hm = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+    total = int(hm.group(1).replace(",", "")) if hm else sum(ordered_counts)
+    return total, weekly
 
 
 def fetch_contributions(user: str) -> dict[str, Any]:
@@ -492,12 +541,17 @@ def main() -> None:
 
     if args.input:
         data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        total = int(cal["totalContributions"])
+        weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
     else:
-        data = fetch_contributions(args.user)
-
-    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    total = int(cal["totalContributions"])
-    weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
+        try:
+            total, weekly = fetch_profile_contributions(args.user)
+        except Exception:
+            data = fetch_contributions(args.user)
+            cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            total = int(cal["totalContributions"])
+            weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):

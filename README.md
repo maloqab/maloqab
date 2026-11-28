@@ -21,9 +21,9 @@
     <img src="./assets/topo-dark.svg" width="49%" alt="Alpine glacier topographic contour map">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/altimeter-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/altimeter-light.svg">
-    <img src="./assets/altimeter-dark.svg" width="49%" alt="Live 52-week alpine altimeter">
+    <source media="(prefers-color-scheme: dark)" srcset="https://maloqab-altimeter.vercel.app/altimeter-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://maloqab-altimeter.vercel.app/altimeter-light.svg">
+    <img src="https://maloqab-altimeter.vercel.app/altimeter-dark.svg" width="49%" alt="Live 52-week alpine altimeter">
   </picture>
 </p>
 
